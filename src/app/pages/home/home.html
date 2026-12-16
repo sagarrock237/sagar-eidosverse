@@ -1,0 +1,70 @@
+<section class="home-page">
+  <header class="topbar">
+    <div>
+      <p>Personal workspace</p>
+      <h1>Good morning, {{ auth.currentUser()?.name?.split(' ')?.[0] }}</h1>
+    </div>
+    <div class="date-chip">{{ today }}</div>
+  </header>
+
+  <div class="content-grid">
+    <article class="overview-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Welcome to your workspace</h2>
+        </div>
+        <span class="status">Active</span>
+      </div>
+
+      <div class="metrics">
+        <div>
+          <span class="metric-label">Account</span>
+          <strong>Member</strong>
+        </div>
+        <div>
+          <span class="metric-label">Access</span>
+          <strong>Standard</strong>
+        </div>
+        <div>
+          <span class="metric-label">Status</span>
+          <strong>Verified</strong>
+        </div>
+      </div>
+    </article>
+
+    <aside class="profile-card">
+      <div class="profile-avatar">{{ auth.currentUser()?.name?.charAt(0) }}</div>
+      <h2>{{ auth.currentUser()?.name }}</h2>
+      <p>{{ auth.currentUser()?.username }}</p>
+      <span class="role-badge">{{ auth.currentUser()?.role }}</span>
+    </aside>
+
+    <article class="activity-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">ACTIVITY</p>
+          <h2>Recent updates</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dot green"></span>
+          <div>
+            <strong>Signed in successfully</strong>
+            <p>Your secure session has started.</p>
+          </div>
+          <time>Today</time>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot blue"></span>
+          <div>
+            <strong>Workspace accessed</strong>
+            <p>Your account permissions were verified.</p>
+          </div>
+          <time>Just now</time>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

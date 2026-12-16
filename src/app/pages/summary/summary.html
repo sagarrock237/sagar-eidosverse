@@ -1,0 +1,65 @@
+<section class="summary-page">
+  <header class="topbar">
+    <div>
+      <p>Administration</p>
+      <h1>Activity summary</h1>
+    </div>
+    <button type="button" class="clear-button" (click)="clear()">Clear history</button>
+  </header>
+
+  <div class="stats-grid">
+    <article>
+      <p>Total visits</p>
+      <strong>{{ totalVisits }}</strong>
+      <span>Completed sessions</span>
+    </article>
+  </div>
+
+  <article class="table-card">
+    <div class="table-heading">
+      <div>
+        <p class="eyebrow">ACTIVITY LOG</p>
+        <h2>Recent page visits</h2>
+      </div>
+    </div>
+
+    @if (visits.length) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Page</th>
+              <th>Visited</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (visit of visits; track visit.id) {
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span>{{ visit.name.charAt(0) }}</span>
+                    <div>
+                      <strong>{{ visit.name }}</strong>
+                      <small>{{ visit.username }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="page-badge">{{ visit.page }}</span></td>
+                <td>{{ formatDate(visit.visitedAt) }}</td>
+                <td>{{ formatDuration(visit.durationSeconds) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span>◷</span>
+        <h3>No activity recorded yet</h3>
+        <p>Member and page visits will appear here.</p>
+      </div>
+    }
+  </article>
+</section>
