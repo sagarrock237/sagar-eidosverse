@@ -4,35 +4,25 @@
       <h1 id="login-title">Sign in</h1>
       <p class="subtitle">Enter your account details.</p>
     </header>
-
+    <!-- 
+     -->
     <form (ngSubmit)="submit()">
       <label for="username">Username</label>
-      <input
-        id="username"
-        name="username"
-        type="text"
-        autocomplete="username"
-        [(ngModel)]="username"
-        placeholder="name@localhost"
-      />
+      <input id="username" name="username" type="text" autocomplete="username" [(ngModel)]="username"
+        placeholder="name@localhost" />
 
       <label for="password">Password</label>
       <div class="password-field">
-        <input
-          id="password"
-          name="password"
-          [type]="showPassword ? 'text' : 'password'"
-          autocomplete="current-password"
-          [(ngModel)]="password"
-          placeholder="Enter your password"
-        />
-        <button type="button" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+        <input id="password" name="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password"
+          [(ngModel)]="password" placeholder="Enter your password" />
+        <button type="button" (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
           {{ showPassword ? 'Hide' : 'Show' }}
         </button>
       </div>
 
       @if (error()) {
-        <p class="error">{{ error() }}</p>
+      <p class="error">{{ error() }}</p>
       }
 
       <button class="submit-button" type="submit">Sign in <span aria-hidden="true">→</span></button>

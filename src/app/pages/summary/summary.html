@@ -8,11 +8,13 @@
   </header>
 
   <div class="stats-grid">
-    <article>
-      <p>Total visits</p>
-      <strong>{{ totalVisits }}</strong>
-      <span>Completed sessions</span>
-    </article>
+    @for (user of userVisitSummaries; track user.username) {
+      <article>
+        <p>{{ user.name }}</p>
+        <strong>{{ user.visitCount }}</strong>
+        <span>{{ user.username }}</span>
+      </article>
+    }
   </div>
 
   <article class="table-card">

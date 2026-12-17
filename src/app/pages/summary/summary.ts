@@ -1,5 +1,12 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../../core/auth.service';
 import { PageVisit, VisitService } from '../../core/visit.service';
+
+interface UserVisitSummary {
+  name: string;
+  username: string;
+  visitCount: number;
+}
 
 @Component({
   selector: 'app-summary',
@@ -8,15 +15,22 @@ import { PageVisit, VisitService } from '../../core/visit.service';
 })
 export class SummaryComponent {
   visits: PageVisit[] = [];
-  totalVisits = 0;
+  userVisitSummaries: UserVisitSummary[] = [];
 
-  constructor(private visitService: VisitService) {
+  constructor(
+    private visitService: VisitService,
+    private authService: AuthService,
+  ) {
     this.load();
   }
 
   load(): void {
     this.visits = this.visitService.getVisits().reverse();
-    this.totalVisits = this.visits.length;
+    this.userVisitSummaries = this.authService.users.map((user) => ({
+      name: user.name,
+      username: user.username,
+      visitCount: this.visits.filter((visit) => visit.username === user.username).length,
+    }));
   }
 
   clear(): void {

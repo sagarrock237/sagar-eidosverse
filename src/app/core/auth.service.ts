@@ -17,7 +17,7 @@ export class AuthService {
   users: AppUser[] = [
     { username: 'user1@localhost', password: 'user1@12345678', role: 'member', name: 'Alex Morgan' },
     { username: 'user2@localhost', password: 'user2@12345678', role: 'member', name: 'Sam Taylor' },
-    { username: 'admin1@localhost', password: '87651234', role: 'admin', name: 'Jordan Lee' },
+    { username: 'admin1@localhost', password: 'admin1@87651234', role: 'admin', name: 'Jordan Lee' },
   ];
 
    currentUser = signal<AppUser | null>(this.readSession());
